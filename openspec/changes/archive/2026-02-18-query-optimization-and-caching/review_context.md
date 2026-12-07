@@ -31,6 +31,7 @@
 ```python
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class AccountRefreshResult:
     usage_written: bool

@@ -72,9 +72,7 @@ subq = (
     .group_by(UsageHistory.account_id)
     .subquery()
 )
-stmt = select(UsageHistory).join(
-    subq, UsageHistory.id == subq.c.max_id
-)
+stmt = select(UsageHistory).join(subq, UsageHistory.id == subq.c.max_id)
 ```
 
 ### 5. Request logs list + count 통합
