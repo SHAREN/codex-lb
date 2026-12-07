@@ -1,0 +1,75 @@
+# Explicit opt-in; no automatic approval of code.
+merge_queue:
+  max_parallel_checks: 1
+queue_rules:
+  - name: verified
+    batch_size: 1
+    checks_timeout: 90 minutes
+    merge_method: merge
+    queue_conditions:
+      - base = main
+      - -draft
+      - -from-fork
+      - label = merge-approved
+      - check-success = @github-actions/Frontend lint (eslint)
+      - check-success = @github-actions/Frontend type check (tsc)
+      - check-success = @github-actions/Frontend tests (vitest + coverage)
+      - check-success = @github-actions/Frontend build (vite)
+      - check-success = @github-actions/Lint (ruff)
+      - check-success = @github-actions/Type check (ty)
+      - check-success = @github-actions/Tests (pytest, unit)
+      - check-success = @github-actions/Tests (pytest, integration-core)
+      - check-success = @github-actions/Tests (pytest, integration-bridge)
+      - check-success = @github-actions/Tests (pytest, e2e)
+      - check-success = @github-actions/Tests (pytest, PostgreSQL)
+      - check-success = @github-actions/Migration check (alembic)
+      - check-success = @github-actions/Migration check (alembic, PostgreSQL)
+      - check-success = @github-actions/Package (build)
+      - check-success = @github-actions/Docker build
+      - check-success = @github-actions/Helm lint + template + kubeconform
+      - check-success = @github-actions/Helm smoke install (kind)
+    merge_conditions:
+      - check-success = @github-actions/Frontend lint (eslint)
+      - check-success = @github-actions/Frontend type check (tsc)
+      - check-success = @github-actions/Frontend tests (vitest + coverage)
+      - check-success = @github-actions/Frontend build (vite)
+      - check-success = @github-actions/Lint (ruff)
+      - check-success = @github-actions/Type check (ty)
+      - check-success = @github-actions/Tests (pytest, unit)
+      - check-success = @github-actions/Tests (pytest, integration-core)
+      - check-success = @github-actions/Tests (pytest, integration-bridge)
+      - check-success = @github-actions/Tests (pytest, e2e)
+      - check-success = @github-actions/Tests (pytest, PostgreSQL)
+      - check-success = @github-actions/Migration check (alembic)
+      - check-success = @github-actions/Migration check (alembic, PostgreSQL)
+      - check-success = @github-actions/Package (build)
+      - check-success = @github-actions/Docker build
+      - check-success = @github-actions/Helm lint + template + kubeconform
+      - check-success = @github-actions/Helm smoke install (kind)
+pull_request_rules:
+  - name: queue explicitly approved and tested changes
+    conditions:
+      - base = main
+      - -draft
+      - -from-fork
+      - label = merge-approved
+      - check-success = @github-actions/Frontend lint (eslint)
+      - check-success = @github-actions/Frontend type check (tsc)
+      - check-success = @github-actions/Frontend tests (vitest + coverage)
+      - check-success = @github-actions/Frontend build (vite)
+      - check-success = @github-actions/Lint (ruff)
+      - check-success = @github-actions/Type check (ty)
+      - check-success = @github-actions/Tests (pytest, unit)
+      - check-success = @github-actions/Tests (pytest, integration-core)
+      - check-success = @github-actions/Tests (pytest, integration-bridge)
+      - check-success = @github-actions/Tests (pytest, e2e)
+      - check-success = @github-actions/Tests (pytest, PostgreSQL)
+      - check-success = @github-actions/Migration check (alembic)
+      - check-success = @github-actions/Migration check (alembic, PostgreSQL)
+      - check-success = @github-actions/Package (build)
+      - check-success = @github-actions/Docker build
+      - check-success = @github-actions/Helm lint + template + kubeconform
+      - check-success = @github-actions/Helm smoke install (kind)
+    actions:
+      queue:
+        name: verified
