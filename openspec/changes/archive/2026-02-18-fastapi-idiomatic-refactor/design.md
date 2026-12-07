@@ -103,6 +103,7 @@ async def get_background_session() -> AsyncIterator[AsyncSession]:
 def set_openai_error_format(request: Request) -> None:
     request.state.error_format = "openai"
 
+
 v1_router = APIRouter(dependencies=[Depends(set_openai_error_format)])
 ```
 
